@@ -1,11 +1,4 @@
-# Node modules (if any)
-node_modules/
-
-# macOS
 .DS_Store
-
-# Visual Studio Code workspace
+Thumbs.db
 .vscode/
-
-# compiled files
-*.exe
+.idea/
