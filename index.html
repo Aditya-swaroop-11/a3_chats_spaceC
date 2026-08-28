@@ -1,11 +1,745 @@
-<!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="refresh" content="0; url=a3_chats.html" />
-    <title>A3 Chats</title>
-  </head>
-  <body>
-    <p>Redirecting to <a href="a3_chats.html">A3 Chats</a>.</p>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp CRM — All Screens · SpacECE Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#161513; --ink-soft:#524f49; --slate:#847F76; --slate-line:#E7E2D8; --slate-line-soft:#F1EDE4;
+  --paper:#FBF9F4; --card:#FFFFFF;
+  --amber:#FFAA01; --amber-dark:#C97F00; --amber-soft:#FFF3D9; --amber-ink:#7A4E00;
+  --green:#1E9E5A; --green-soft:#E4F6EC; --green-ink:#0F6B3B;
+  --blue:#3B6FD6; --blue-soft:#EAF0FD; --blue-ink:#264B94;
+  --red:#D64545; --red-soft:#FBE9E9; --red-ink:#9A2A2A;
+  --teal:#2E9C93; --teal-soft:#E2F3F1; --teal-ink:#1D6F68;
+  --radius-sm:8px; --radius:12px; --radius-lg:18px;
+  --shadow: 0 1px 2px rgba(22,21,19,0.04), 0 10px 28px -14px rgba(22,21,19,0.18);
+  --font-display:'Space Grotesk',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-family:var(--font-body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);margin:0;letter-spacing:-0.01em;}
+p{margin:0;}
+button{font-family:var(--font-body);cursor:pointer;}
+a{color:inherit;}
+.icon{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.icon-lg{width:22px;height:22px;}
+
+/* ---------- doc chrome (not part of the product UI itself) ---------- */
+.doc-header{padding:64px 24px 40px;text-align:center;background:
+  radial-gradient(1100px 460px at 12% -10%, #FFF6E0 0%, transparent 58%),
+  radial-gradient(900px 460px at 105% 0%, #FFF0CC 0%, transparent 55%), var(--paper);
+  border-bottom:1px solid var(--slate-line);}
+.doc-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--slate-line);border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--amber-ink);letter-spacing:.03em;text-transform:uppercase;margin-bottom:18px;}
+.doc-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);}
+.doc-header h1{font-size:38px;max-width:760px;margin:0 auto 14px;}
+.doc-header p{font-size:15px;color:var(--ink-soft);max-width:560px;margin:0 auto;line-height:1.6;}
+.index-bar{position:sticky;top:0;z-index:40;background:rgba(251,249,244,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--slate-line);padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.index-pill{font-size:11.5px;font-weight:600;color:var(--ink-soft);background:#fff;border:1px solid var(--slate-line);border-radius:99px;padding:6px 12px;text-decoration:none;white-space:nowrap;}
+.index-pill:hover{border-color:var(--amber-dark);color:var(--ink);}
+.frame-wrap{max-width:1320px;margin:0 auto;padding:56px 24px 0;}
+.frame-wrap:last-of-type{padding-bottom:80px;}
+.frame-eyebrow{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;padding:0 4px;}
+.frame-eyebrow .n{font-family:var(--font-mono);font-size:12px;color:var(--amber-dark);font-weight:600;}
+.frame-eyebrow h3{font-size:15px;}
+.frame-eyebrow .d{flex:1;height:1px;background:var(--slate-line);}
+.frame-eyebrow .t{font-size:11.5px;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+.doc-footer{text-align:center;padding:50px 24px 70px;color:var(--slate);font-size:12.5px;}
+.doc-footer strong{color:var(--ink-soft);}
+
+/* ---------- product app frame ---------- */
+.app-frame{display:flex;align-items:stretch;background:#fff;border:1px solid var(--slate-line);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;}
+.sidebar{width:224px;flex-shrink:0;background:var(--ink);color:#EFECE4;display:flex;flex-direction:column;padding:18px 12px;}
+.sidebar-logo{display:flex;align-items:center;gap:9px;padding:4px 6px 16px;border-bottom:1px solid #33312C;margin-bottom:12px;}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-mark .icon{color:#221800;width:17px;height:17px;}
+.logo-word{line-height:1.25;}
+.logo-word .l1{font-family:var(--font-display);font-weight:700;font-size:13.5px;color:#fff;}
+.logo-word .l2{font-size:10px;color:#A8A296;font-weight:600;letter-spacing:.02em;}
+.nav-group-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#807A6D;padding:12px 10px 6px;font-weight:600;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:13px;font-weight:500;color:#D8D3C8;cursor:pointer;border:none;background:none;width:100%;text-align:left;margin-bottom:1px;}
+.nav-item .icon{color:#8F897C;}
+.nav-item.active{background:var(--amber);color:#221800;}
+.nav-item.active .icon{color:#221800;}
+.sidebar-spacer{flex:1;}
+.sidebar-user{display:flex;align-items:center;gap:9px;padding:10px 8px;border-top:1px solid #33312C;margin-top:8px;}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--amber);color:#221800;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11.5px;flex-shrink:0;}
+.sidebar-user-name{font-size:12px;font-weight:600;color:#fff;}
+.sidebar-user-role{font-size:10.5px;color:#A8A296;}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--paper);}
+.connect-banner{display:flex;align-items:center;gap:10px;background:var(--amber-soft);color:var(--amber-ink);padding:9px 22px;font-size:12.5px;font-weight:600;border-bottom:1px solid #F0DDAE;}
+.connect-banner .icon{color:var(--amber-dark);}
+.connect-banner .cb-btn{margin-left:auto;background:var(--ink);color:#fff;border:none;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;flex-shrink:0;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 26px;border-bottom:1px solid var(--slate-line);background:#fff;flex-shrink:0;}
+.topbar-crumb{font-size:11.5px;color:var(--slate);margin-bottom:2px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;}
+.topbar h2{font-size:17px;}
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.topbar-right .name{font-size:12.5px;font-weight:600;}
+.topbar-right .role{font-size:11px;color:var(--slate);}
+
+.content{padding:26px;flex:1;}
+.card{background:var(--card);border:1px solid var(--slate-line);border-radius:var(--radius);}
+.section-title{font-size:15px;margin-bottom:2px;}
+.section-sub{font-size:12.5px;color:var(--slate);}
+.page-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px;}
+.page-head h3{font-size:18px;}
+
+.btn{border:none;border-radius:var(--radius-sm);font-weight:600;font-size:13.5px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;gap:7px;}
+.btn-primary{background:var(--amber);color:#221800;}
+.btn-secondary{background:#fff;color:var(--ink);border:1.5px solid var(--slate-line);}
+.btn-danger-outline{background:#fff;color:var(--red-ink);border:1.5px solid #EFC7C7;}
+.btn-sm{padding:7px 12px;font-size:12.5px;border-radius:7px;}
+
+.summary-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;}
+.summary-row.cols-4{grid-template-columns:repeat(4,1fr);}
+.summary-card{padding:17px 18px;display:flex;flex-direction:column;gap:8px;}
+.summary-card .num{font-family:var(--font-display);font-size:27px;font-weight:700;}
+.summary-card .label{font-size:12px;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.03em;}
+.summary-card.c-ink .num{color:var(--ink);}
+.summary-card.c-green .num{color:var(--green-ink);}
+.summary-card.c-blue .num{color:var(--blue-ink);}
+.summary-card.c-red .num{color:var(--red-ink);}
+
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 7px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid transparent;white-space:nowrap;}
+.badge .icon{width:12px;height:12px;}
+.badge-green{background:var(--green-soft);color:var(--green-ink);border-color:#C7EAD7;}
+.badge-blue{background:var(--blue-soft);color:var(--blue-ink);border-color:#CBDBFA;}
+.badge-red{background:var(--red-soft);color:var(--red-ink);border-color:#F2C9C9;}
+.badge-teal{background:var(--teal-soft);color:var(--teal-ink);border-color:#BFE3DF;}
+.badge-neutral{background:#F1EDE4;color:var(--ink-soft);border-color:var(--slate-line);}
+
+.toolbar-row{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;}
+.search-input{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--slate-line);border-radius:var(--radius-sm);padding:9px 12px;}
+.search-input input{border:none;outline:none;font-size:13.5px;width:100%;background:transparent;color:var(--ink);}
+.search-input .icon{color:var(--slate);}
+.select-filter{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--slate-line);border-radius:var(--radius-sm);padding:9px 11px;font-size:12.5px;font-weight:500;color:var(--ink-soft);}
+.select-filter .icon{color:var(--slate);width:14px;height:14px;}
+.tab-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.tab-pill{padding:8px 14px;border-radius:9px;border:1.5px solid var(--slate-line);background:#fff;font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+.tab-pill.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--slate);font-weight:700;padding:11px 14px;border-bottom:1px solid var(--slate-line);}
+td{padding:12px 14px;border-bottom:1px solid var(--slate-line-soft);color:var(--ink-soft);vertical-align:middle;}
+.cell-primary{color:var(--ink);font-weight:600;}
+.table-wrap{overflow-x:auto;}
+.cb{width:15px;height:15px;border:1.5px solid var(--slate-line);border-radius:4px;}
+
+.empty-state{padding:34px 24px;text-align:center;color:var(--slate);}
+.empty-state .icon-lg{color:var(--slate);margin-bottom:10px;width:28px;height:28px;}
+.empty-state h4{font-size:14px;color:var(--ink);margin-bottom:4px;}
+.empty-state p{font-size:12.5px;max-width:320px;margin:0 auto;}
+
+/* chat */
+.chat-shell{display:flex;height:600px;}
+.chat-list{width:300px;border-right:1px solid var(--slate-line);display:flex;flex-direction:column;flex-shrink:0;}
+.chat-list-top{padding:14px;border-bottom:1px solid var(--slate-line);}
+.chat-tabs{display:flex;gap:8px;margin-top:10px;}
+.chat-list-scroll{overflow:auto;flex:1;}
+.chat-item{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--slate-line-soft);}
+.chat-item.active{background:#FBF7EC;}
+.chat-item .avatar{width:34px;height:34px;font-size:12px;}
+.chat-item-main{flex:1;min-width:0;}
+.chat-item-top{display:flex;justify-content:space-between;gap:6px;}
+.chat-item-name{font-weight:700;font-size:13px;}
+.chat-item-time{font-size:10.5px;color:var(--slate);flex-shrink:0;}
+.chat-item-preview{font-size:12px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;}
+.unread-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0;margin-top:5px;}
+.chat-thread{flex:1;display:flex;flex-direction:column;min-width:0;}
+.chat-thread-head{padding:13px 20px;border-bottom:1px solid var(--slate-line);display:flex;align-items:center;gap:12px;}
+.chat-thread-body{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--paper);}
+.bubble{max-width:58%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.5;}
+.bubble-in{background:#fff;border:1px solid var(--slate-line);align-self:flex-start;border-bottom-left-radius:4px;}
+.bubble-out{background:var(--amber);color:#221800;align-self:flex-end;border-bottom-right-radius:4px;font-weight:500;}
+.bubble-time{font-size:10px;opacity:.6;margin-top:4px;display:block;}
+.chat-input-bar{padding:14px 20px;border-top:1px solid var(--slate-line);display:flex;gap:10px;align-items:center;background:#fff;}
+.chat-input-bar input{flex:1;border:1.5px solid var(--slate-line);border-radius:10px;padding:10px 14px;font-size:13px;font-family:var(--font-body);}
+.chat-icon-btn{background:none;border:none;color:var(--slate);padding:6px;}
+
+/* kanban */
+.kanban-board{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start;}
+.kanban-col{background:var(--slate-line-soft);border-radius:14px;padding:12px;}
+.kanban-col-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:0 4px;}
+.kanban-col-head .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.kanban-col-head .name{font-weight:700;font-size:12.5px;flex:1;}
+.kanban-col-head .count{font-family:var(--font-mono);font-size:11px;color:var(--slate);background:#fff;border:1px solid var(--slate-line);border-radius:99px;padding:1px 7px;}
+.kanban-card{background:#fff;border:1px solid var(--slate-line);border-radius:12px;padding:12px 13px;margin-bottom:10px;box-shadow:0 1px 2px rgba(22,21,19,.04);}
+.kanban-card-name{font-weight:700;font-size:12.5px;margin-bottom:2px;}
+.kanban-card-phone{font-size:11px;color:var(--slate);font-family:var(--font-mono);margin-bottom:8px;}
+.kanban-card-note{font-size:11.5px;color:var(--ink-soft);margin-bottom:10px;line-height:1.4;}
+.kanban-card-foot{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--slate);}
+
+/* wizard */
+.wizard-steps{display:flex;align-items:center;gap:10px;margin-bottom:26px;max-width:520px;}
+.wizard-step{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--slate);}
+.wizard-step .num{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--slate-line);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:12px;flex-shrink:0;}
+.wizard-step.active{color:var(--ink);}
+.wizard-step.active .num{background:var(--amber);border-color:var(--amber);color:#221800;}
+.wizard-step.done .num{background:var(--green);border-color:var(--green);color:#fff;}
+.wizard-line{flex:1;height:1.5px;background:var(--slate-line);max-width:52px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;}
+.field input,.field select{width:100%;padding:10px 12px;border:1.5px solid var(--slate-line);border-radius:var(--radius-sm);font-size:13.5px;background:#fff;color:var(--ink);font-family:var(--font-body);}
+.field-hint{font-size:11.5px;color:var(--slate);margin-top:5px;}
+.radio-row{display:flex;align-items:flex-start;gap:10px;border:1.5px solid var(--slate-line);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.radio-row.selected{border-color:var(--amber-dark);background:var(--amber-soft);}
+.radio-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--slate-line);flex-shrink:0;margin-top:2px;}
+.radio-row.selected .radio-dot{border-color:var(--amber-dark);background:radial-gradient(circle,var(--amber-dark) 0 5px,transparent 6px);}
+.review-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--slate-line-soft);font-size:13px;}
+.review-row .k{color:var(--slate);}
+.review-row .v{font-weight:600;color:var(--ink);}
+
+/* media */
+.upload-zone{border:2px dashed #D8D2C4;border-radius:var(--radius-lg);padding:34px 22px;text-align:center;background:#FEFDFB;margin-bottom:18px;}
+.upload-zone .icon-lg{color:var(--amber-dark);margin-bottom:8px;}
+.upload-zone h4{font-size:14px;margin-bottom:4px;}
+.upload-zone p{font-size:12px;color:var(--slate);}
+.media-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+.media-card{border:1px solid var(--slate-line);border-radius:12px;overflow:hidden;background:#fff;}
+.media-thumb{aspect-ratio:1;background:linear-gradient(160deg,#EFEAE0,#DED7C6);display:flex;align-items:center;justify-content:center;color:#B3ADA0;}
+.media-body{padding:10px;}
+.media-name{font-size:11.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.media-meta{font-size:10.5px;color:var(--slate);margin-top:2px;}
+
+/* usage / automation */
+.usage-row{margin-bottom:18px;}
+.usage-label-row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:6px;}
+.usage-track{height:8px;background:var(--slate-line-soft);border-radius:99px;overflow:hidden;}
+.usage-fill{height:100%;background:var(--amber);}
+.usage-fill.tight{background:var(--red);}
+.code-row{display:flex;align-items:center;gap:10px;background:var(--ink);color:#EFECE4;font-family:var(--font-mono);font-size:12px;padding:11px 14px;border-radius:10px;overflow-x:auto;margin-bottom:12px;}
+.code-row button{margin-left:auto;flex-shrink:0;background:none;border:1px solid #4a473f;color:#EFECE4;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:600;}
+.doc-link-row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--slate-line-soft);font-size:13px;}
+.doc-link-row .icon{color:var(--slate);}
+.panel{padding:18px 20px;margin-bottom:16px;}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+
+/* login */
+.login-wrap{padding:64px 24px;display:flex;align-items:center;justify-content:center;background:
+  radial-gradient(1100px 500px at 15% -10%, #FFF6E0 0%, transparent 60%),
+  radial-gradient(900px 500px at 105% 110%, #FFF0CC 0%, transparent 55%), var(--paper);}
+.login-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--slate-line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:36px 32px 32px;}
+.login-logo{display:flex;justify-content:center;margin-bottom:20px;}
+.login-card h1{font-size:20px;text-align:center;margin-bottom:4px;}
+.login-sub{text-align:center;color:var(--slate);font-size:13px;margin-bottom:26px;}
+.btn-block{width:100%;}
+.login-foot{text-align:center;margin-top:16px;font-size:13px;}
+.login-foot a{color:var(--amber-ink);font-weight:600;text-decoration:none;}
+.demo-hint{margin-top:22px;padding:10px 12px;background:var(--blue-soft);border-radius:var(--radius-sm);color:var(--blue-ink);font-size:11.5px;line-height:1.5;}
+</style>
+</head>
+<body>
+
+<svg style="display:none">
+<defs>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 2 L22 20 L2 20 Z"/><line x1="12" y1="9" x2="12" y2="14"/><circle cx="12" cy="17" r="0.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M7 10 V7 a5 5 0 0 1 10 0 v3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16 V4 M7 9 L12 4 L17 9"/><path d="M4 16 v3 a2 2 0 0 0 2 2 h12 a2 2 0 0 0 2 -2 v-3"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 17 L15 11 L6 20"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4 v12 M7 11 l5 5 l5 -5"/><path d="M4 19 h16"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15 L15 9"/><path d="M11 6 L13.5 3.5 a3.5 3.5 0 0 1 5 5 L16 11"/><path d="M13 18 L10.5 20.5 a3.5 3.5 0 0 1 -5 -5 L8 13"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21 H5 a2 2 0 0 1 -2 -2 V5 a2 2 0 0 1 2 -2 h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><polygon points="4 4 20 4 14 12.5 14 19 10 21 10 12.5"/></symbol>
+<symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-4.5 7.4 8.5 8.5 0 0 1-8.9-.4L3 21l1.9-5.7a8.5 8.5 0 0 1 .9-9.6A8.48 8.48 0 0 1 21 11.5z"/></symbol>
+<symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="9.5" y="4" width="5" height="10" rx="1"/><rect x="16" y="4" width="5" height="13" rx="1"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.4 2.9-6 6.5-6s6.5 2.6 6.5 6"/><circle cx="17.5" cy="8.8" r="2.4"/><path d="M15.3 20c.4-2.4 2-4.2 4.2-4.8"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41 12 21.99 2 12l1-9h9l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="12"/><line x1="12" y1="20" x2="12" y2="8"/><line x1="18" y1="20" x2="18" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v3a6 6 0 0 1-12 0V8z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M21.44 11.05 12.25 20.24a5.5 5.5 0 0 1-7.78-7.78l9.19-9.19a3.5 3.5 0 0 1 4.95 4.95L9.41 17.41a1.5 1.5 0 0 1-2.12-2.12l8.49-8.49"/></symbol>
+<symbol id="i-user-lg" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 20 c0 -4.5 3.1 -7 7 -7 s7 2.5 7 7"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M5 4 h11 l3 3 v13 h-14 z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/></symbol>
+</defs>
+</svg>
+
+<div class="doc-header">
+  <div class="doc-eyebrow"><span class="dot"></span>SpacECE design system · applied to the WhatsApp CRM spec</div>
+  <h1>WhatsApp Communication &amp; Tracking System — all screens</h1>
+  <p>Every module from the build doc, restyled with the same colors, type and components as the SpacECE Child Safety Compliance tool. Scroll to review, or select a frame and paste straight into Figma.</p>
+</div>
+
+<div class="index-bar" id="index-bar"></div>
+
+<!-- ============ 00 LOGIN ============ -->
+<div class="frame-wrap" id="login">
+  <div class="frame-eyebrow"><span class="n">00</span><h3>Sign in</h3><span class="d"></span><span class="t">Auth</span></div>
+  <div class="app-frame" style="display:block;">
+    <div class="login-wrap">
+      <div class="login-card">
+        <div class="login-logo">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="logo-mark" style="width:38px;height:38px;border-radius:11px;"><svg class="icon" style="width:20px;height:20px;"><use href="#i-message"/></svg></div>
+            <div class="logo-word" style="text-align:left;">
+              <div class="l1" style="font-size:16px;color:var(--ink);">SpacECE</div>
+              <div class="l2" style="color:var(--slate);">WhatsApp CRM</div>
+            </div>
+          </div>
+        </div>
+        <h1>Staff sign in</h1>
+        <div class="login-sub">Communication &amp; pipeline workspace</div>
+        <div class="field"><label>Email</label><input type="email" placeholder="you@spacece.org"></div>
+        <div class="field"><label>Password</label><input type="password" placeholder="Enter your password"></div>
+        <button class="btn btn-primary btn-block" style="margin-top:6px;">Sign in</button>
+        <div class="login-foot"><a href="#">Forgot password?</a></div>
+        <div class="demo-hint">This file is a static UI reference for Figma — no fields are wired up.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 01 CHATS ============ -->
+<div class="frame-wrap" id="chats">
+  <div class="frame-eyebrow"><span class="n">01</span><h3>Chats — WhatsApp inbox</h3><span class="d"></span><span class="t">Section 3.1</span></div>
+  <div class="app-frame" data-active="chats" data-title="Chats" data-crumb="Workspace / Inbox">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <div class="connect-banner" data-banner></div>
+      <header class="topbar" data-topbar></header>
+      <div class="chat-shell">
+        <div class="chat-list">
+          <div class="chat-list-top">
+            <div class="search-input"><svg class="icon"><use href="#i-search"/></svg><input placeholder="Search name or phone"></div>
+            <div class="chat-tabs"><span class="tab-pill active">All</span><span class="tab-pill">Unread <span class="badge badge-blue" style="margin-left:4px;">6</span></span></div>
+          </div>
+          <div class="chat-list-scroll">
+            <div class="chat-item active"><div class="avatar">RJ</div><div class="chat-item-main"><div class="chat-item-top"><span class="chat-item-name">Ravi Joshi</span><span class="chat-item-time">10:42</span></div><div class="chat-item-preview">Sure, we'll bring the fee receipt tomorrow</div></div></div>
+            <div class="chat-item"><div class="avatar">NS</div><div class="chat-item-main"><div class="chat-item-top"><span class="chat-item-name">Neha Singh</span><span class="chat-item-time">09:15</span></div><div class="chat-item-preview">Is the admission form still open?</div></div><span class="unread-dot"></span></div>
+            <div class="chat-item"><div class="avatar">SP</div><div class="chat-item-main"><div class="chat-item-top"><span class="chat-item-name">Sunita Patil</span><span class="chat-item-time">Yesterday</span></div><div class="chat-item-preview">Thank you for the update 🙏</div></div></div>
+            <div class="chat-item"><div class="avatar">AR</div><div class="chat-item-main"><div class="chat-item-top"><span class="chat-item-name">Anil Rao</span><span class="chat-item-time">Yesterday</span></div><div class="chat-item-preview">Can someone call me back?</div></div><span class="unread-dot"></span></div>
+            <div class="chat-item"><div class="avatar">PN</div><div class="chat-item-main"><div class="chat-item-top"><span class="chat-item-name">Priya Nair</span><span class="chat-item-time">Mon</span></div><div class="chat-item-preview">Received the holiday notice, thanks!</div></div></div>
+          </div>
+        </div>
+        <div class="chat-thread">
+          <div class="chat-thread-head"><div class="avatar">RJ</div><div><div style="font-weight:700;font-size:13.5px;">Ravi Joshi</div><div style="font-size:11.5px;color:var(--slate);">+91 98xxx xx210 · linked to Meera Joshi</div></div></div>
+          <div class="chat-thread-body">
+            <div class="bubble bubble-in">Hi, is the admission confirmation letter ready for pickup?<span class="bubble-time">10:31</span></div>
+            <div class="bubble bubble-out">Yes, it's ready at the front desk — please bring the fee receipt copy.<span class="bubble-time">10:35</span></div>
+            <div class="bubble bubble-in">Sure, we'll bring the fee receipt tomorrow<span class="bubble-time">10:42</span></div>
+          </div>
+          <div class="chat-input-bar"><button class="chat-icon-btn"><svg class="icon"><use href="#i-paperclip"/></svg></button><input placeholder="Type a message"><button class="btn btn-primary btn-sm"><svg class="icon" style="width:14px;height:14px;"><use href="#i-send"/></svg>Send</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 02 LEAD PIPELINE ============ -->
+<div class="frame-wrap" id="pipeline">
+  <div class="frame-eyebrow"><span class="n">02</span><h3>Inquiry / Lead board — pipeline</h3><span class="d"></span><span class="t">Section 3.2</span></div>
+  <div class="app-frame" data-active="pipeline" data-title="Lead Pipeline (CRM)" data-crumb="Workspace / Pipeline">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <div class="connect-banner" data-banner></div>
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="tab-row">
+          <span class="tab-pill active">All leads · 24</span>
+          <span class="tab-pill">Overdue callbacks · 3</span>
+          <span class="tab-pill">Today's tasks · 5</span>
+          <span class="tab-pill">Tomorrow's tasks · 2</span>
+          <span class="tab-pill">Ongoing &amp; completed</span>
+          <span class="tab-pill">Upcoming &amp; completed</span>
+        </div>
+        <div class="kanban-board">
+          <div class="kanban-col">
+            <div class="kanban-col-head"><span class="dot" style="background:var(--blue);"></span><span class="name">New Inquiry</span><span class="count">7</span></div>
+            <div class="kanban-card"><div class="kanban-card-name">Kabir Rao</div><div class="kanban-card-phone">+91 90xxx xx551</div><div class="kanban-card-note">Asked about class 6 admission fees.</div><div class="kanban-card-foot"><span>Follow up 24 Jun</span><div class="avatar" style="width:20px;height:20px;font-size:9px;">AK</div></div></div>
+            <div class="kanban-card"><div class="kanban-card-name">Ishita Nair</div><div class="kanban-card-phone">+91 91xxx xx002</div><div class="kanban-card-note">Referred by an existing parent.</div><div class="kanban-card-foot"><span>Follow up 25 Jun</span><div class="avatar" style="width:20px;height:20px;font-size:9px;">RD</div></div></div>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-head"><span class="dot" style="background:var(--amber);"></span><span class="name">Contacted</span><span class="count">6</span></div>
+            <div class="kanban-card"><div class="kanban-card-name">Divya Patil</div><div class="kanban-card-phone">+91 92xxx xx884</div><div class="kanban-card-note">Sent brochure, awaiting reply.</div><div class="kanban-card-foot"><span>Callback 23 Jun</span><div class="avatar" style="width:20px;height:20px;font-size:9px;">AK</div></div></div>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-head"><span class="dot" style="background:var(--teal);"></span><span class="name">Interested</span><span class="count">5</span></div>
+            <div class="kanban-card"><div class="kanban-card-name">Aarav Singh</div><div class="kanban-card-phone">+91 93xxx xx220</div><div class="kanban-card-note">Requested a campus visit slot.</div><div class="kanban-card-foot"><span>Visit 27 Jun</span><div class="avatar" style="width:20px;height:20px;font-size:9px;">RD</div></div></div>
+            <div class="kanban-card"><div class="kanban-card-name">Meera Joshi</div><div class="kanban-card-phone">+91 98xxx xx210</div><div class="kanban-card-note">Confirmed interest, sending forms.</div><div class="kanban-card-foot"><span>Follow up 26 Jun</span><div class="avatar" style="width:20px;height:20px;font-size:9px;">AK</div></div></div>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-head"><span class="dot" style="background:var(--green);"></span><span class="name">Admitted</span><span class="count">6</span></div>
+            <div class="kanban-card"><div class="kanban-card-name">Rohan Mehta</div><div class="kanban-card-phone">+91 94xxx xx117</div><div class="kanban-card-note">Fees paid, ID issued.</div><div class="kanban-card-foot"><span>Closed 18 Jun</span><span class="badge badge-green"><svg class="icon"><use href="#i-check"/></svg>Won</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 03 CONTACTS ============ -->
+<div class="frame-wrap" id="contacts">
+  <div class="frame-eyebrow"><span class="n">03</span><h3>Contacts</h3><span class="d"></span><span class="t">Section 3.3</span></div>
+  <div class="app-frame" data-active="contacts" data-title="Contacts" data-crumb="Workspace / Contacts">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <div class="connect-banner" data-banner></div>
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="page-head"><div><h3>All contacts</h3><div class="section-sub">248 parents · 231 active, 17 opted out</div></div>
+          <div style="display:flex;gap:10px;"><button class="btn btn-secondary"><svg class="icon"><use href="#i-upload"/></svg>Import CSV</button><button class="btn btn-primary"><svg class="icon"><use href="#i-plus"/></svg>Add contact</button></div>
+        </div>
+        <div class="card" style="padding:18px 20px;">
+          <div class="toolbar-row">
+            <div class="search-input"><svg class="icon"><use href="#i-search"/></svg><input placeholder="Search by name or phone"></div>
+            <div class="select-filter">Class <svg class="icon"><use href="#i-chevron"/></svg></div>
+            <div class="select-filter">Status <svg class="icon"><use href="#i-chevron"/></svg></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Phone</th><th>Linked student / class</th><th>Tags</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="cell-primary">Ravi Joshi</td><td style="font-family:var(--font-mono);font-size:12px;">+91 98xxx xx210</td><td>Meera Joshi · Grade 3</td><td><span class="badge badge-neutral">Parent</span></td><td><span class="badge badge-green"><svg class="icon"><use href="#i-check"/></svg>Active</span></td></tr>
+                <tr><td class="cell-primary">Neha Singh</td><td style="font-family:var(--font-mono);font-size:12px;">+91 93xxx xx220</td><td>Aarav Singh · Grade 6</td><td><span class="badge badge-neutral">Parent</span></td><td><span class="badge badge-green"><svg class="icon"><use href="#i-check"/></svg>Active</span></td></tr>
+                <tr><td class="cell-primary">Sunita Patil</td><td style="font-family:var(--font-mono);font-size:12px;">+91 92xxx xx884</td><td>Divya Patil · Nursery</td><td><span class="badge badge-neutral">Parent</span></td><td><span class="badge badge-green"><svg class="icon"><use href="#i-check"/></svg>Active</span></td></tr>
+                <tr><td class="cell-primary">Anil Rao</td><td style="font-family:var(--font-mono);font-size:12px;">+91 90xxx xx551</td><td>Kabir Rao · Grade 3</td><td><span class="badge badge-neutral">Parent</span></td><td><span class="badge badge-red"><svg class="icon"><use href="#i-x"/></svg>Opted out</span></td></tr>
+                <tr><td class="cell-primary">Priya Nair</td><td style="font-family:var(--font-mono);font-size:12px;">+91 91xxx xx002</td><td>Ishita Nair · Grade 6</td><td><span class="badge badge-neutral">Parent</span></td><td><span class="badge badge-green"><svg class="icon"><use href="#i-check"/></svg>Active</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 04 TEMPLATES ============ -->
+<div class="frame-wrap" id="templates">
+  <div class="frame-eyebrow"><span class="n">04</span><h3>Message templates</h3><span class="d"></span><span class="t">Section 3.4</span></div>
+  <div class="app-frame" data-active="templates" data-title="Message Templates" data-crumb="Workspace / Templates">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <div class="connect-banner" data-banner></div>
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="page-head"><div><h3>Templates</h3><div class="section-sub">Pre-approved WhatsApp messages for marketing, utility and admission updates</div></div><button class="btn btn-primary"><svg class="icon"><use href="#i-plus"/></svg>New template</button></div>
+        <div class="tab-row"><span class="tab-pill active">All · 12</span><span class="tab-pill">Approved · 8</span><span class="tab-pill">Pending · 3</span><span class="tab-pill">Rejected · 1</span></div>
+        <div class="table-wrap card" style="padding:6px 0;">
+          <table>
+            <thead><tr><th>Template</th><th>Category</th><th>Preview</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="cell-primary">Fee reminder</td><td>Utility</td><td>Hi {{1}}, this is a reminder that the term fee is due on {{2}}.</td><td><span class="badge badge-green"><svg class="icon"><use href="#i-check"/></svg>Approved</span></td></tr>
+              <tr><td class="cell-primary">Admission confirmation</td><td>Utility</td><td>Congratulations {{1}}! Your admission to {{2}} is confirmed.</td><td><span class="badge badge-green"><svg class="icon"><use href="#i-check"/></svg>Approved</span></td></tr>
+              <tr><td class="cell-primary">Event invite — Annual Day</td><td>Marketing</td><td>You're invited to our Annual Day celebration on {{1}}.</td><td><span class="badge badge-blue"><svg class="icon"><use href="#i-clock"/></svg>Pending</span></td></tr>
+              <tr><td class="cell-primary">Holiday notice</td><td>Utility</td><td>School will remain closed on {{1}} for {{2}}.</td><td><span class="badge badge-green"><svg class="icon"><use href="#i-check"/></svg>Approved</span></td></tr>
+              <tr><td class="cell-primary">Fee reminder — final</td><td>Utility</td><td>This is a final reminder — please clear dues by {{1}}.</td><td><span class="badge badge-red"><svg class="icon"><use href="#i-x"/></svg>Rejected</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 05 CAMPAIGNS LIST ============ -->
+<div class="frame-wrap" id="campaigns">
+  <div class="frame-eyebrow"><span class="n">05</span><h3>Campaigns — list</h3><span class="d"></span><span class="t">Section 3.5</span></div>
+  <div class="app-frame" data-active="campaigns" data-title="Campaigns" data-crumb="Workspace / Campaigns">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <div class="connect-banner" data-banner></div>
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="page-head"><div><h3>Bulk announcements</h3><div class="section-sub">Send one template to many parents at once</div></div><button class="btn btn-primary"><svg class="icon"><use href="#i-plus"/></svg>New campaign</button></div>
+        <div class="table-wrap card" style="padding:6px 0;">
+          <table>
+            <thead><tr><th>Campaign</th><th>Template</th><th>Audience</th><th>Sent</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="cell-primary">July fee reminder</td><td>Fee reminder</td><td>All Grade 6 parents</td><td>118 / 120</td><td><span class="badge badge-green"><svg class="icon"><use href="#i-check"/></svg>Sent</span></td></tr>
+              <tr><td class="cell-primary">Annual Day invite</td><td>Event invite — Annual Day</td><td>All contacts</td><td>—</td><td><span class="badge badge-blue"><svg class="icon"><use href="#i-clock"/></svg>Scheduled</span></td></tr>
+              <tr><td class="cell-primary">Winter break notice</td><td>Holiday notice</td><td>Retarget: Annual Day openers</td><td>—</td><td><span class="badge badge-neutral">Draft</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 06 CAMPAIGN WIZARD STEP 1 ============ -->
+<div class="frame-wrap" id="campaign-audience">
+  <div class="frame-eyebrow"><span class="n">06</span><h3>New campaign — step 1 · Audience</h3><span class="d"></span><span class="t">Section 3.5</span></div>
+  <div class="app-frame" data-active="campaigns" data-title="New Campaign" data-crumb="Campaigns / New / Step 1 of 3">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <div class="connect-banner" data-banner></div>
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="wizard-steps">
+          <div class="wizard-step active"><span class="num">1</span>Audience</div><div class="wizard-line"></div>
+          <div class="wizard-step"><span class="num">2</span>Template</div><div class="wizard-line"></div>
+          <div class="wizard-step"><span class="num">3</span>Review &amp; send</div>
+        </div>
+        <div class="field" style="max-width:420px;"><label>Campaign name</label><input value="July fee reminder"></div>
+        <div class="tab-row"><span class="tab-pill active">Individual contacts</span><span class="tab-pill">Retarget past campaign</span></div>
+        <div class="card" style="padding:16px 18px;">
+          <div class="toolbar-row"><div class="search-input"><svg class="icon"><use href="#i-search"/></svg><input placeholder="Search contacts"></div><span class="badge badge-blue">120 selected</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:34px;"><span class="cb"></span></th><th>Name</th><th>Phone</th><th>Tags</th></tr></thead>
+              <tbody>
+                <tr><td><span class="cb" style="background:var(--amber);border-color:var(--amber);"></span></td><td class="cell-primary">Ravi Joshi</td><td style="font-family:var(--font-mono);font-size:12px;">+91 98xxx xx210</td><td><span class="badge badge-neutral">Grade 3</span></td></tr>
+                <tr><td><span class="cb" style="background:var(--amber);border-color:var(--amber);"></span></td><td class="cell-primary">Neha Singh</td><td style="font-family:var(--font-mono);font-size:12px;">+91 93xxx xx220</td><td><span class="badge badge-neutral">Grade 6</span></td></tr>
+                <tr><td><span class="cb"></span></td><td class="cell-primary">Sunita Patil</td><td style="font-family:var(--font-mono);font-size:12px;">+91 92xxx xx884</td><td><span class="badge badge-neutral">Nursery</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;"><button class="btn btn-secondary">Back</button><button class="btn btn-primary">Continue to template</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 07 CAMPAIGN WIZARD STEP 2 ============ -->
+<div class="frame-wrap" id="campaign-template">
+  <div class="frame-eyebrow"><span class="n">07</span><h3>New campaign — step 2 · Template</h3><span class="d"></span><span class="t">Section 3.5</span></div>
+  <div class="app-frame" data-active="campaigns" data-title="New Campaign" data-crumb="Campaigns / New / Step 2 of 3">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <div class="connect-banner" data-banner></div>
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="wizard-steps">
+          <div class="wizard-step done"><span class="num"><svg class="icon" style="width:13px;height:13px;"><use href="#i-check"/></svg></span>Audience</div><div class="wizard-line"></div>
+          <div class="wizard-step active"><span class="num">2</span>Template</div><div class="wizard-line"></div>
+          <div class="wizard-step"><span class="num">3</span>Review &amp; send</div>
+        </div>
+        <div class="section-sub" style="margin-bottom:14px;">Only approved templates can be sent to 120 contacts</div>
+        <div class="radio-row selected"><span class="radio-dot"></span><div><div style="font-weight:700;font-size:13.5px;">Fee reminder</div><div style="font-size:12.5px;color:var(--ink-soft);margin-top:2px;">Hi {{1}}, this is a reminder that the term fee is due on {{2}}.</div></div></div>
+        <div class="radio-row"><span class="radio-dot"></span><div><div style="font-weight:700;font-size:13.5px;">Admission confirmation</div><div style="font-size:12.5px;color:var(--ink-soft);margin-top:2px;">Congratulations {{1}}! Your admission to {{2}} is confirmed.</div></div></div>
+        <div class="radio-row"><span class="radio-dot"></span><div><div style="font-weight:700;font-size:13.5px;">Holiday notice</div><div style="font-size:12.5px;color:var(--ink-soft);margin-top:2px;">School will remain closed on {{1}} for {{2}}.</div></div></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;"><button class="btn btn-secondary">Back</button><button class="btn btn-primary">Continue to review</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 08 CAMPAIGN WIZARD STEP 3 ============ -->
+<div class="frame-wrap" id="campaign-review">
+  <div class="frame-eyebrow"><span class="n">08</span><h3>New campaign — step 3 · Review &amp; send</h3><span class="d"></span><span class="t">Section 3.5</span></div>
+  <div class="app-frame" data-active="campaigns" data-title="New Campaign" data-crumb="Campaigns / New / Step 3 of 3">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <div class="connect-banner" data-banner></div>
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="wizard-steps">
+          <div class="wizard-step done"><span class="num"><svg class="icon" style="width:13px;height:13px;"><use href="#i-check"/></svg></span>Audience</div><div class="wizard-line"></div>
+          <div class="wizard-step done"><span class="num"><svg class="icon" style="width:13px;height:13px;"><use href="#i-check"/></svg></span>Template</div><div class="wizard-line"></div>
+          <div class="wizard-step active"><span class="num">3</span>Review &amp; send</div>
+        </div>
+        <div class="card panel" style="max-width:560px;">
+          <div class="section-title" style="margin-bottom:12px;">Campaign summary</div>
+          <div class="review-row"><span class="k">Campaign name</span><span class="v">July fee reminder</span></div>
+          <div class="review-row"><span class="k">Audience</span><span class="v">120 contacts</span></div>
+          <div class="review-row"><span class="k">Template</span><span class="v">Fee reminder</span></div>
+          <div class="review-row"><span class="k">Send time</span><span class="v">Immediately</span></div>
+          <div class="bubble bubble-in" style="margin-top:14px;max-width:100%;">Hi Ravi, this is a reminder that the term fee is due on 30 Jun.</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;"><button class="btn btn-secondary">Back</button><button class="btn btn-primary"><svg class="icon"><use href="#i-send"/></svg>Send campaign</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 09 MEDIA LIBRARY ============ -->
+<div class="frame-wrap" id="media">
+  <div class="frame-eyebrow"><span class="n">09</span><h3>Media library</h3><span class="d"></span><span class="t">Section 3.6</span></div>
+  <div class="app-frame" data-active="media" data-title="Media Library" data-crumb="Workspace / Media">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <div class="connect-banner" data-banner></div>
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="upload-zone"><svg class="icon-lg"><use href="#i-upload"/></svg><h4>Drag and drop files here</h4><p>Circulars, forms, event photos and receipts · or browse your device</p></div>
+        <div class="toolbar-row"><div class="search-input"><svg class="icon"><use href="#i-search"/></svg><input placeholder="Search by filename"></div><span class="tab-pill active">Images</span><span class="tab-pill">Videos</span><span class="tab-pill">Audio</span><span class="tab-pill">Documents</span></div>
+        <div class="media-grid">
+          <div class="media-card"><div class="media-thumb"><svg class="icon-lg"><use href="#i-image"/></svg></div><div class="media-body"><div class="media-name">annual-day-2026.jpg</div><div class="media-meta">2.1 MB · 12 Jun</div></div></div>
+          <div class="media-card"><div class="media-thumb"><svg class="icon-lg"><use href="#i-image"/></svg></div><div class="media-body"><div class="media-name">fee-receipt-jun.jpg</div><div class="media-meta">640 KB · 14 Jun</div></div></div>
+          <div class="media-card"><div class="media-thumb"><svg class="icon-lg"><use href="#i-doc"/></svg></div><div class="media-body"><div class="media-name">admission-form.pdf</div><div class="media-meta">180 KB · 08 Jun</div></div></div>
+          <div class="media-card"><div class="media-thumb"><svg class="icon-lg"><use href="#i-image"/></svg></div><div class="media-body"><div class="media-name">sports-day-01.jpg</div><div class="media-meta">3.4 MB · 19 Jun</div></div></div>
+          <div class="media-card"><div class="media-thumb"><svg class="icon-lg"><use href="#i-doc"/></svg></div><div class="media-body"><div class="media-name">holiday-circular.pdf</div><div class="media-meta">96 KB · 20 Jun</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 10 ANALYTICS ============ -->
+<div class="frame-wrap" id="analytics">
+  <div class="frame-eyebrow"><span class="n">10</span><h3>Analytics &amp; reports</h3><span class="d"></span><span class="t">Section 3.7</span></div>
+  <div class="app-frame" data-active="analytics" data-title="Analytics & Reports" data-crumb="Workspace / Analytics">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <div class="connect-banner" data-banner></div>
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="summary-row cols-4">
+          <div class="card summary-card c-ink"><div class="num">86</div><div class="label">Outbound today</div></div>
+          <div class="card summary-card c-green"><div class="num">142</div><div class="label">Inbound today</div></div>
+          <div class="card summary-card c-blue"><div class="num">248</div><div class="label">Total contacts</div></div>
+          <div class="card summary-card c-ink"><div class="num">2</div><div class="label">Active campaigns</div></div>
+        </div>
+        <div class="card panel">
+          <div class="panel-head"><div class="section-title">Message volume — last 7 days</div><span class="badge badge-neutral">Sent vs received</span></div>
+          <div style="display:flex;align-items:flex-end;gap:14px;height:150px;padding:0 6px;">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="width:100%;display:flex;gap:3px;align-items:flex-end;height:120px;"><div style="flex:1;background:var(--amber);border-radius:4px 4px 0 0;height:60%;"></div><div style="flex:1;background:var(--blue);border-radius:4px 4px 0 0;height:80%;"></div></div><span style="font-size:10.5px;color:var(--slate);">Mon</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="width:100%;display:flex;gap:3px;align-items:flex-end;height:120px;"><div style="flex:1;background:var(--amber);border-radius:4px 4px 0 0;height:45%;"></div><div style="flex:1;background:var(--blue);border-radius:4px 4px 0 0;height:65%;"></div></div><span style="font-size:10.5px;color:var(--slate);">Tue</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="width:100%;display:flex;gap:3px;align-items:flex-end;height:120px;"><div style="flex:1;background:var(--amber);border-radius:4px 4px 0 0;height:75%;"></div><div style="flex:1;background:var(--blue);border-radius:4px 4px 0 0;height:50%;"></div></div><span style="font-size:10.5px;color:var(--slate);">Wed</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="width:100%;display:flex;gap:3px;align-items:flex-end;height:120px;"><div style="flex:1;background:var(--amber);border-radius:4px 4px 0 0;height:55%;"></div><div style="flex:1;background:var(--blue);border-radius:4px 4px 0 0;height:90%;"></div></div><span style="font-size:10.5px;color:var(--slate);">Thu</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="width:100%;display:flex;gap:3px;align-items:flex-end;height:120px;"><div style="flex:1;background:var(--amber);border-radius:4px 4px 0 0;height:88%;"></div><div style="flex:1;background:var(--blue);border-radius:4px 4px 0 0;height:70%;"></div></div><span style="font-size:10.5px;color:var(--slate);">Fri</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="width:100%;display:flex;gap:3px;align-items:flex-end;height:120px;"><div style="flex:1;background:var(--amber);border-radius:4px 4px 0 0;height:35%;"></div><div style="flex:1;background:var(--blue);border-radius:4px 4px 0 0;height:40%;"></div></div><span style="font-size:10.5px;color:var(--slate);">Sat</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="width:100%;display:flex;gap:3px;align-items:flex-end;height:120px;"><div style="flex:1;background:var(--amber);border-radius:4px 4px 0 0;height:30%;"></div><div style="flex:1;background:var(--blue);border-radius:4px 4px 0 0;height:35%;"></div></div><span style="font-size:10.5px;color:var(--slate);">Sun</span></div>
+          </div>
+        </div>
+        <div class="card panel" style="margin-bottom:0;">
+          <div class="panel-head" style="margin-bottom:0;"><div class="section-title">WhatsApp connection health</div><span class="badge badge-red"><svg class="icon"><use href="#i-alert"/></svg>Not connected</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 11 AUTOMATION ============ -->
+<div class="frame-wrap" id="automation">
+  <div class="frame-eyebrow"><span class="n">11</span><h3>Automation</h3><span class="d"></span><span class="t">Section 3.10 · optional</span></div>
+  <div class="app-frame" data-active="automation" data-title="Automation" data-crumb="Workspace / Automation">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <div class="connect-banner" data-banner></div>
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="card panel">
+          <div class="section-title" style="margin-bottom:4px;">Webhook</div>
+          <div class="section-sub" style="margin-bottom:14px;">For connecting external automation tools such as n8n</div>
+          <div class="field"><label>Webhook URL</label>
+            <div class="code-row">https://api.spacece.org/webhooks/wa/8f2c1a<button><svg class="icon" style="width:12px;height:12px;"><use href="#i-copy"/></svg> Copy</button></div>
+          </div>
+          <div class="field" style="margin-bottom:0;"><label>Signing secret</label>
+            <div class="code-row">whsec_••••••••••••••••3f9a<button><svg class="icon" style="width:12px;height:12px;"><use href="#i-copy"/></svg> Copy</button></div>
+          </div>
+        </div>
+        <div class="card panel">
+          <div class="section-title" style="margin-bottom:10px;">Payload format reference</div>
+          <div class="doc-link-row"><svg class="icon"><use href="#i-doc"/></svg>Text message payload<span style="margin-left:auto;color:var(--slate);">View →</span></div>
+          <div class="doc-link-row"><svg class="icon"><use href="#i-doc"/></svg>Image / document payload<span style="margin-left:auto;color:var(--slate);">View →</span></div>
+          <div class="doc-link-row" style="border-bottom:none;"><svg class="icon"><use href="#i-doc"/></svg>List message payload<span style="margin-left:auto;color:var(--slate);">View →</span></div>
+        </div>
+        <div class="card panel" style="margin-bottom:0;">
+          <div class="section-title" style="margin-bottom:10px;">Outbound API endpoint</div>
+          <div class="code-row" style="margin-bottom:0;">POST https://api.spacece.org/v1/messages/send<button><svg class="icon" style="width:12px;height:12px;"><use href="#i-copy"/></svg> Copy</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 12 SETTINGS ============ -->
+<div class="frame-wrap" id="settings">
+  <div class="frame-eyebrow"><span class="n">12</span><h3>Settings — WhatsApp connection</h3><span class="d"></span><span class="t">Section 3.8</span></div>
+  <div class="app-frame" data-active="settings" data-title="Settings" data-crumb="Workspace / Settings">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="card panel" style="max-width:560px;">
+          <div class="panel-head"><div class="section-title">WhatsApp Business Account</div><span class="badge badge-red"><svg class="icon"><use href="#i-alert"/></svg>Not connected</span></div>
+          <div class="field"><label>Display name</label><input placeholder="SpacECE India Foundation"></div>
+          <div class="field"><label>Phone number</label><input placeholder="+91 90000 00000"></div>
+          <div class="field"><label>Phone number ID</label><input placeholder="Meta phone number ID"></div>
+          <div class="field"><label>WABA ID</label><input placeholder="WhatsApp Business Account ID"></div>
+          <div class="field" style="margin-bottom:8px;"><label>Access token</label><input type="password" placeholder="System user access token"></div>
+          <div class="field-hint" style="margin-bottom:16px;">Keep this token private — never share it outside the team.</div>
+          <button class="btn btn-primary">Save &amp; test connection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 13 SUBSCRIPTION ============ -->
+<div class="frame-wrap" id="subscription">
+  <div class="frame-eyebrow"><span class="n">13</span><h3>Subscription &amp; usage</h3><span class="d"></span><span class="t">Section 3.9</span></div>
+  <div class="app-frame" data-active="subscription" data-title="Subscription" data-crumb="Workspace / Subscription">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <div class="connect-banner" data-banner></div>
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="card panel">
+          <div class="panel-head"><div class="section-title">Current plan</div><span class="badge badge-blue">Growth · renews 1 Aug 2026</span></div>
+          <div class="usage-row"><div class="usage-label-row"><span>Contacts imported</span><span>1,840 / 2,500</span></div><div class="usage-track"><div class="usage-fill" style="width:74%;"></div></div></div>
+          <div class="usage-row" style="margin-bottom:0;"><div class="usage-label-row"><span>Template messages sent this month</span><span>9,420 / 10,000</span></div><div class="usage-track"><div class="usage-fill tight" style="width:94%;"></div></div></div>
+        </div>
+        <div class="card panel" style="margin-bottom:0;">
+          <div class="section-title" style="margin-bottom:12px;">Payment history</div>
+          <table>
+            <thead><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>01 Jun 2026</td><td class="cell-primary">Growth — monthly</td><td>₹4,999</td><td><span class="badge badge-green"><svg class="icon"><use href="#i-check"/></svg>Paid</span></td></tr>
+              <tr><td>01 May 2026</td><td class="cell-primary">Growth — monthly</td><td>₹4,999</td><td><span class="badge badge-green"><svg class="icon"><use href="#i-check"/></svg>Paid</span></td></tr>
+              <tr><td>01 Apr 2026</td><td class="cell-primary">Starter — monthly</td><td>₹1,999</td><td><span class="badge badge-green"><svg class="icon"><use href="#i-check"/></svg>Paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="doc-footer">Built for <strong>SpacECE India Foundation</strong> · same tokens, type and components as the Child Safety Compliance tool, applied to the WhatsApp CRM spec.</div>
+
+<script>
+const NAV = [
+  {key:'chats', label:'Chats', icon:'i-message'},
+  {key:'pipeline', label:'Lead Pipeline (CRM)', icon:'i-columns'},
+  {key:'contacts', label:'Contacts', icon:'i-users'},
+  {key:'templates', label:'Message Templates', icon:'i-tag'},
+  {key:'campaigns', label:'Campaigns', icon:'i-send'},
+  {key:'media', label:'Media Library', icon:'i-image'},
+  {key:'analytics', label:'Analytics & Reports', icon:'i-chart'},
+  {key:'automation', label:'Automation', icon:'i-plug'},
+  {key:'settings', label:'Settings', icon:'i-gear'},
+  {key:'subscription', label:'Subscription', icon:'i-card'},
+];
+document.querySelectorAll('.app-frame[data-active]').forEach(function(frame){
+  var active = frame.dataset.active;
+  var sidebar = frame.querySelector('[data-sidebar]');
+  if(sidebar){
+    var html = '<div class="sidebar-logo"><div class="logo-mark"><svg class="icon"><use href="#i-message"/></svg></div><div class="logo-word"><div class="l1">SpacECE</div><div class="l2">WhatsApp CRM</div></div></div>';
+    html += '<div class="nav-group-label">Workspace</div>';
+    NAV.forEach(function(item){
+      html += '<button class="nav-item'+(item.key===active?' active':'')+'"><svg class="icon"><use href="#'+item.icon+'"/></svg>'+item.label+'</button>';
+    });
+    html += '<div class="sidebar-spacer"></div><div class="sidebar-user"><div class="avatar">AK</div><div><div class="sidebar-user-name">Asha Kulkarni</div><div class="sidebar-user-role">Content Staff</div></div><button class="chat-icon-btn" style="margin-left:auto;color:#A8A296;"><svg class="icon"><use href="#i-logout"/></svg></button></div>';
+    sidebar.innerHTML = html;
+  }
+  var banner = frame.querySelector('[data-banner]');
+  if(banner){
+    banner.innerHTML = '<svg class="icon"><use href="#i-alert"/></svg>Please complete your connection with WhatsApp Cloud API to enable messaging services.<button class="cb-btn">Connect Now</button>';
+  }
+  var topbar = frame.querySelector('[data-topbar]');
+  if(topbar){
+    topbar.innerHTML = '<div><div class="topbar-crumb">'+frame.dataset.crumb+'</div><h2>'+frame.dataset.title+'</h2></div><div class="topbar-right"><div style="text-align:right;"><div class="name">Asha Kulkarni</div><div class="role">Content Staff</div></div><div class="avatar">AK</div></div>';
+  }
+});
+var idx = document.getElementById('index-bar');
+var sections = [['login','00 Sign in'],['chats','01 Chats'],['pipeline','02 Pipeline'],['contacts','03 Contacts'],['templates','04 Templates'],['campaigns','05 Campaigns'],['campaign-audience','06 Audience'],['campaign-template','07 Template'],['campaign-review','08 Review'],['media','09 Media'],['analytics','10 Analytics'],['automation','11 Automation'],['settings','12 Settings'],['subscription','13 Subscription']];
+idx.innerHTML = sections.map(function(s){ return '<a class="index-pill" href="#'+s[0]+'">'+s[1]+'</a>'; }).join('');
+</script>
+</body>
 </html>
